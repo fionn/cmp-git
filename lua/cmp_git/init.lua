@@ -34,6 +34,7 @@ local function get_commits()
             return
         end
 
+        local i = 0
         for commit in vim.gsplit(assert(out.stdout), "\ncommit ", {plain=true}) do
             if not string.match(commit, "^commit ") then
                 ---@type string
@@ -53,6 +54,7 @@ local function get_commits()
             ---@type lsp.CompletionItem
             local completion_item = {
                 label = string.format("%s %s", hash:sub(1, 7), title),
+                sortText = string.format("%03d", i),
                 documentation = {
                     kind = "markdown",
                     value = string.format("```git\n%s```", commit)
@@ -63,7 +65,9 @@ local function get_commits()
                 },
                 kind = 21
             }
+
             table.insert(commit_completion_items, completion_item)
+            i = i + 1
         end
     end):wait(system_opts.timeout)
 end
