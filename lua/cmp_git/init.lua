@@ -29,8 +29,9 @@ local function get_commits()
     vim.system(cmd, system_opts, function(out)
         if out.code ~= 0 then
             vim.schedule(function()
-                vim.notify("Failed to get commit log", vim.log.levels.ERROR)
+                vim.notify("Failed to get commit log: " .. out.stderr, vim.log.levels.ERROR)
             end)
+            return
         end
 
         for commit in vim.gsplit(assert(out.stdout), "\ncommit ", {plain=true}) do
