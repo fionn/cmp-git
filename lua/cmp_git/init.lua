@@ -24,7 +24,7 @@ local function get_commits()
     local cmd = {
         "git", "log",
         "--expand-tabs=4", "--no-color", "--decorate=short",
-        "-n", "100"
+        "-n", "200"
     }
     vim.system(cmd, system_opts, function(out)
         if out.code ~= 0 then
