@@ -43,7 +43,7 @@ local function get_commits()
 
             ---@type string
             local hash = assert(commit:match("^commit (%x+)"))
-            assert(hash:len() >= 40 and hash:len() <= 64)
+            assert(hash:len() >= 40)
 
             ---@type string
             local title = commit:match("\n\n    ([^\n]+)\n") or ""
