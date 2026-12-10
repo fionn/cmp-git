@@ -55,7 +55,7 @@ local function get_commits()
                 label = string.format("%s %s", hash:sub(1, 7), title),
                 documentation = {
                     kind = "markdown",
-                    value = string.format("```git\n%s\n```", commit)
+                    value = string.format("```git\n%s```", commit)
                 },
                 textEdit = {
                     newText = hash,
