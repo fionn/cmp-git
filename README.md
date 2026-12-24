@@ -16,7 +16,7 @@ Install this plugin, then add it as a completion source for Git commit messages 
 cmp.setup.filetype("gitcommit", {
     ---@type cmp.SourceConfig[]
     sources = cmp.config.sources {
-        {name = "git", keyword_length = 4}
+        {name = "git", keyword_length = 4, option = {hash_length = 7}}
     }
 })
 ```
@@ -24,6 +24,8 @@ or similar.
 
 The `keyword_length` causes the completion to only be offered on a triggering character or a hexadecimal string of at least that length.
 Set to `math.hugh` to disable keyword completion and require a triggering character.
+
+By default, we insert full, unabbreviated commit hashes. This can be configured via the optional `option` table. If present, it should contain the `hash_length` integer field. If this is set, commit hashes will be truncated to `hash_length` when offered as completion candidates.
 
 ## Features
 
@@ -33,6 +35,7 @@ Set to `math.hugh` to disable keyword completion and require a triggering charac
 * Per-candidate documentation providing commit message and metadata.
 * Zero configuration.
 * Lazily loaded.
+* Optional truncation / abbreviation.
 * Fast, via:
   + a single subprocess that runs only once,
   + cached results,

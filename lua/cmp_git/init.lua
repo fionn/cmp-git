@@ -17,7 +17,8 @@ local shared_range = {
 local commit_completion_items = {}
 local updated_commits = false
 
-local function get_commits()
+---@param hash_length integer
+local function get_commits(hash_length)
     if updated_commits then return end
     updated_commits = true
 
@@ -60,7 +61,7 @@ local function get_commits()
                     value = string.format("```git\n%s```", commit)
                 },
                 textEdit = {
-                    newText = hash,
+                    newText = hash:sub(1, hash_length),
                     range = shared_range
                 },
                 kind = 21
@@ -122,7 +123,7 @@ function source:complete(params, callback)
     shared_range["end"].line = line
     shared_range["end"].character = character
 
-    get_commits()
+    get_commits(params.option and params.option.hash_length or 64)
     callback(commit_completion_items)
 end
 
