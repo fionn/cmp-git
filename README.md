@@ -23,7 +23,7 @@ cmp.setup.filetype("gitcommit", {
 or similar.
 
 The `keyword_length` causes the completion to only be offered on a triggering character or a hexadecimal string of at least that length.
-Set to `math.hugh` to disable keyword completion and require a triggering character.
+Set to `math.huge` to disable keyword completion and require a triggering character.
 
 By default, we insert full, unabbreviated commit hashes. This can be configured via the optional `option` table. If present, it should contain the `hash_length` integer field. If this is set, commit hashes will be truncated to `hash_length` when offered as completion candidates.
 
