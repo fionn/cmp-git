@@ -72,6 +72,7 @@ local function get_commits()
     end):wait(system_opts.timeout)
 end
 
+---@return boolean
 ---@diagnostic disable-next-line
 function source:is_available()
     return vim.bo.filetype == "gitcommit"
